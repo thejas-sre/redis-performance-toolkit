@@ -1,0 +1,30 @@
+{
+  "description": "Configuration parameters tested that produced no measurable performance impact. Documenting null results is as valuable as positive findings — it defines the boundaries of what tuning can achieve.",
+  "timestamp": "2025-01-14T16:30:00Z",
+  "null_results": [
+    {
+      "parameter": "tcp-keepalive",
+      "values_tested": [60, 150, 300, 600],
+      "finding": "No measurable impact on latency or throughput across any value tested",
+      "hypothesis": "TCP keepalive governs connection health detection interval, not command processing speed"
+    },
+    {
+      "parameter": "list-max-ziplist-size",
+      "values_tested": [-1, -2, -3],
+      "finding": "No impact on benchmark workload — workload did not use list operations",
+      "hypothesis": "Ziplist encoding optimisation only applies to list data structures"
+    },
+    {
+      "parameter": "hash-max-ziplist-entries",
+      "values_tested": [64, 128, 256],
+      "finding": "Negligible impact — benchmark hashes were below threshold size",
+      "hypothesis": "Ziplist threshold only matters for hash structures exceeding the entry count"
+    },
+    {
+      "parameter": "timeout",
+      "values_tested": [0, 30, 60, 300],
+      "finding": "No throughput impact — idle connection timeout does not affect active request processing",
+      "hypothesis": "Timeout governs idle connection cleanup, not active command latency"
+    }
+  ]
+}

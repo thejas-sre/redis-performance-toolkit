@@ -1,0 +1,72 @@
+version: "3.9"
+
+services:
+  redis-1:
+    image: redis:7.2-alpine
+    container_name: redis-1
+    ports:
+      - "7001:7001"
+    volumes:
+      - ./redis-node.conf:/usr/local/etc/redis/redis.conf
+    command: redis-server /usr/local/etc/redis/redis.conf --port 7001
+
+  redis-2:
+    image: redis:7.2-alpine
+    container_name: redis-2
+    ports:
+      - "7002:7002"
+    volumes:
+      - ./redis-node.conf:/usr/local/etc/redis/redis.conf
+    command: redis-server /usr/local/etc/redis/redis.conf --port 7002
+
+  redis-3:
+    image: redis:7.2-alpine
+    container_name: redis-3
+    ports:
+      - "7003:7003"
+    volumes:
+      - ./redis-node.conf:/usr/local/etc/redis/redis.conf
+    command: redis-server /usr/local/etc/redis/redis.conf --port 7003
+
+  redis-4:
+    image: redis:7.2-alpine
+    container_name: redis-4
+    ports:
+      - "7004:7004"
+    volumes:
+      - ./redis-node.conf:/usr/local/etc/redis/redis.conf
+    command: redis-server /usr/local/etc/redis/redis.conf --port 7004
+
+  redis-5:
+    image: redis:7.2-alpine
+    container_name: redis-5
+    ports:
+      - "7005:7005"
+    volumes:
+      - ./redis-node.conf:/usr/local/etc/redis/redis.conf
+    command: redis-server /usr/local/etc/redis/redis.conf --port 7005
+
+  redis-6:
+    image: redis:7.2-alpine
+    container_name: redis-6
+    ports:
+      - "7006:7006"
+    volumes:
+      - ./redis-node.conf:/usr/local/etc/redis/redis.conf
+    command: redis-server /usr/local/etc/redis/redis.conf --port 7006
+
+  cluster-init:
+    image: redis:7.2-alpine
+    container_name: cluster-init
+    depends_on:
+      - redis-1
+      - redis-2
+      - redis-3
+      - redis-4
+      - redis-5
+      - redis-6
+    command: >
+      sh -c "sleep 5 && redis-cli --cluster create
+      redis-1:7001 redis-2:7002 redis-3:7003
+      redis-4:7004 redis-5:7005 redis-6:7006
+      --cluster-replicas 1 --cluster-yes"

@@ -1,0 +1,20 @@
+{
+  "label": "baseline",
+  "description": "Redis performance before any configuration tuning. appendfsync=always (default).",
+  "timestamp": "2025-01-10T08:00:00Z",
+  "hardware": "bare-metal, 8-core CPU, 16GB RAM, SSD storage",
+  "total_requests": 100000,
+  "successful": 100000,
+  "errors": 0,
+  "total_time_seconds": 98.4,
+  "throughput_req_per_sec": 1016.26,
+  "latency_p50_ms": 1.103,
+  "latency_p99_ms": 8.442,
+  "latency_min_ms": 0.312,
+  "latency_max_ms": 24.1,
+  "config": {
+    "appendfsync": "always",
+    "hz": 10,
+    "maxmemory": "256mb"
+  }
+}
